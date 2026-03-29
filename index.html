@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@400;600;700&display=swap" rel="stylesheet">
+
+<title>I'm Sorry ❤️</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Afacad Flux',sans-serif;
+}
+
+/* Background animation */
+body{
+animation:bgGlow 8s infinite alternate;
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:40px 0;
+}
+
+@keyframes bgGlow{
+from{background:#000;}
+to{background:#e0d8e0;}
+}
+
+/* Background image */
+.bg{
+position:fixed;
+inset:0;
+background:url("background.jpg") center/cover no-repeat;
+filter:blur(2px) brightness(0.8);
+z-index:-1;
+}
+
+/* Glass card */
+.card{
+width:92%;
+max-width:520px;
+padding:35px;
+border-radius:25px;
+
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(20px);
+-webkit-backdrop-filter:blur(20px);
+
+border:1px solid rgba(255,255,255,0.3);
+
+color:white;
+text-align:center;
+line-height:1.9;
+
+box-shadow:0 15px 50px rgba(0,0,0,0.5);
+
+max-height:80vh;
+overflow-y:auto;
+}
+
+.card::-webkit-scrollbar{
+display:none;
+}
+
+.card{
+scrollbar-width:none; /* Firefox */
+}
+
+#title{
+color:#f98dba;
+font-size:30px;
+margin-bottom:20px;
+}
+
+#message{
+font-size:18px;
+white-space:pre-line;
+}
+
+.typing::after{
+content:"|";
+animation:blink 1s infinite;
+}
+
+@keyframes blink{
+0%,100%{opacity:1;}
+50%{opacity:0;}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<div class="card">
+<h1 id="title"></h1>
+<p id="message"></p>
+</div>
+
+<audio id="bgMusic" loop>
+<source src="SlowBackGrounSongg.mpeg" type="audio/mpeg">
+</audio>
+
+<script>
+
+const titleText="Sorry Sahithi🙂❤️";
+
+const messageText=`
+Em Cheppali Sahithi nuvvu normal avvali antey naku em cheyyalo kuda ardam kavadam ledhu🙃Anitilo block chesesav antha pedda thappu chesesana..? Sorry Sahithi ninnu badha petti untey 🙃. Nenu okkadini unna ani kuda marchipoyi untav kadhaa..🫠🙃 Chala regret ga untundi Sahithi , ni vishayamloo nenu eppudu great gane undali anukune vadini , nuvvu eppudu happy ga undali ani , alantidi Neney Cheskunna antha anna regret 🫠. na value antha pogothukunna 😭 , ninnu ebbandi petta ani alochinchina prathisari chala badhaga anipistundii 🫠, inka ninnu em ebbandi Pettanu Sahithi.. nuv na life lo edola untey chalu🙂.. ee okasariki nammu... ni nammakanni em pogotanu. sahithi ma akka ki marriage set ayyindi.. monna 25th engagement ayyindii.. alage last time nuvvu teskunna promise🙃 nak job ravali ani 🙂 adi kuda avvindi sahithi.. Accenture lo job vachindi,monna 26th ni offer letter pampadu 🙃 app developer associate.. 6.2 Lpa Sahithi🙂 offer letter vachaka ah happiness share cheskodaniki nuvvu levu ani edola anipinchindi sahithi 🫠. sahithi inka em adaganu 🫠 nannu friend la aina vunchu sahithii please... inka nenu regret ayyela nuv feel ayyela em cheyyanu 🫠 Enthakanna Sorry ela cheppalo naku teliyatle.. appude 6 months aipotundi sahithi😭, inka kopam thaginchuko na midha pleaseee.. Na bangaram kadha... I Am very very sorry Sahithi.. malli nuvv badha padela em cheyyanu sahithi promise 🫠.
+`;
+
+const titleElement=document.getElementById("title");
+const messageElement=document.getElementById("message");
+
+let tIndex=0;
+let mIndex=0;
+
+function typeTitle(){
+if(tIndex<titleText.length){
+titleElement.textContent+=titleText.charAt(tIndex);
+tIndex++;
+setTimeout(typeTitle,120);
+}else{
+setTimeout(typeMessage,300);
+}
+}
+
+function typeMessage(){
+if(mIndex<messageText.length){
+messageElement.textContent+=messageText.charAt(mIndex);
+mIndex++;
+setTimeout(typeMessage,45);
+}
+}
+
+window.onload=()=>{
+typeTitle();
+}
+
+const music=document.getElementById("bgMusic");
+
+document.addEventListener("click",()=>{
+music.play().catch(()=>{});
+});
+
+</script>
+
+</body>
+</html>
